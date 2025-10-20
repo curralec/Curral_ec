@@ -153,7 +153,7 @@ footer{
     <button id="btnGallery"><i class="fa-solid fa-image"></i> Galeria</button>
     <button id="btnTreinos"><i class="fa-solid fa-dumbbell"></i> Treinos</button>
     <button id="btnHistoria"><i class="fa-solid fa-book"></i> História</button>
-    <button id="btnResultados"><i class="fa-solid fa-futbol"></i> Resultados</button>
+    <button id="btnCalendario"><i class="fa-solid fa-calendar-days"></i> Calendário</button>
     <button id="btnComissao"><i class="fa-solid fa-user-tie"></i> Comissão</button>
     <button id="btnContato"><i class="fa-brands fa-whatsapp"></i> Contato</button>
     <button id="btnCategorias"><i class="fa-solid fa-users"></i> Categorias</button>
@@ -166,7 +166,7 @@ footer{
 </div>
 
 <!-- Lightbox -->
-<div id="lightbox" onclick="this.style.display='none'">
+<div id="lightbox">
   <img src="" alt="Foto Ampliada">
 </div>
 
@@ -179,6 +179,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const home = document.getElementById('home-section');
   const btnEnter = document.getElementById('btnEnter');
   const homeContent = document.getElementById('home-content');
+  const lightbox = document.getElementById('lightbox');
 
   setTimeout(() => {
     intro.style.opacity = '0';
@@ -211,19 +212,23 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Lightbox
+  // Lightbox corrigido
   window.showLightbox = function(src) {
-    const lb = document.getElementById('lightbox');
-    lb.querySelector('img').src = src;
-    lb.classList.add('show');
-  }
-  document.getElementById('lightbox').addEventListener('click', function(e){
-    if(e.target === this){
-      this.classList.remove('show');
-      setTimeout(()=>this.style.display='none',300);
+    const img = lightbox.querySelector('img');
+    img.src = src;
+    lightbox.style.display = 'flex';
+    setTimeout(() => lightbox.classList.add('show'), 10);
+  };
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) {
+      lightbox.classList.remove('show');
+      setTimeout(() => {
+        lightbox.style.display = 'none';
+      }, 300);
     }
   });
-// === GALERIA ===
+
+  // === GALERIA ===
   document.getElementById('btnGallery').addEventListener('click', () => {
     let galleryHTML = `<h2>Galeria</h2><div class="gallery-grid">`;
     for (let i = 1; i <= 20; i++) {
@@ -253,13 +258,13 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(attachBackHandler, 50);
   });
 
-  // === RESULTADOS ===
-  document.getElementById('btnResultados').addEventListener('click', () => {
-    homeContent.innerHTML = `<h2>Resultados</h2>
+  // === CALENDÁRIO (antigo resultados) ===
+  document.getElementById('btnCalendario').addEventListener('click', () => {
+    homeContent.innerHTML = `<h2>Calendário 📅</h2>
       <ul>
-        <li><strong>2025-10-11</strong> — Curral 3 x 0 Nacional Prata Casa</li>
-        <li><strong>2025-10-11</strong> — Curral 3 x 2 Canelinhas</li>
-        <li><strong>A Definir</strong> — Curral 0 x 0 Time C</li>
+        <li><strong>20/10/2025</strong> — Curral x Estrela Azul — Campo dos Filhos de Irajá</li>
+        <li><strong>27/10/2025</strong> — Curral x Canelinhas — Campo da Serra</li>
+        <li><strong>A Definir</strong> — Amistoso — Local a confirmar</li>
       </ul>${createBackButtonHTML()}`;
     setTimeout(attachBackHandler, 50);
   });
